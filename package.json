@@ -1,6 +1,8 @@
 {
   "name": "una-noche-en-burbuja",
-  "version": "5.3.0",
+  "version": "5.3.1",
+  "homepage": "https://jaortizmartin.github.io/una-noche-en-burbuja/",
+  "repository": "github:Jaortizmartin/una-noche-en-burbuja",
   "private": true,
   "description": "Simulación educativa de redes sociales para proyectar en clase (Digitalización, ESO): una misma empresa inventada con tres apps, de texto, de fotos y de vídeos cortos",
   "author": "Juan Antonio Ortiz Martín",

@@ -16,6 +16,13 @@ Los momentos, los finales y el informe son los mismos en las tres. El informe ti
 
 Todo lo de la simulación es inventado: personas, cuentas, ciudad, apps y cifras. Las apps siguen patrones comunes de las redes sociales, pero no reproducen ninguna red real ni usan sus marcas. Las normas citadas y los casos reales son reales; sus fuentes están enlazadas en cada tarjeta y al final de este archivo.
 
+## Jugar online y descargar
+
+- **Jugar online**, sin instalar nada: <https://jaortizmartin.github.io/una-noche-en-burbuja/>
+- **Descargar el archivo único** (última versión, se abre con doble clic y sin internet): [una-noche-en-burbuja.html](https://github.com/Jaortizmartin/una-noche-en-burbuja/releases/latest/download/una-noche-en-burbuja.html)
+- **Descargar todo el proyecto**, para adaptarlo: botón «Code → Download ZIP» en <https://github.com/Jaortizmartin/una-noche-en-burbuja>
+- **Privacidad:** la página no guarda ni envía nada, pero la versión online está alojada en GitHub Pages y, como cualquier alojamiento web, GitHub [registra la dirección IP](https://docs.github.com/es/pages/getting-started-with-github-pages/about-github-pages) de quien la visita. Para clase sin conexión, usad el archivo único.
+
 ## Cómo abrirlo
 
 - **Lo más fácil:** doble clic en `index.html`. Funciona sin conexión.

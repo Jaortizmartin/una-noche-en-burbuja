@@ -94,7 +94,8 @@ Activado por defecto (`VW.guide`). `guided()` = `VW.guide && !MUTE && S.screen =
 ## Compartir
 
 - `tools/build.py` (Python 3, sin dependencias) genera `fonts/fonts.js` y `dist/una-noche-en-burbuja.html`, que incrusta todos los `<script src>`. Ese archivo único se puede mandar o subir a cualquier sitio y abre con doble clic.
-- «Acerca de» (`data-about`) explica autoría, licencia, privacidad y cómo compartirlo. El informe tiene «Imprimir o guardar en PDF» (`data-print`) y estilos `@media print`.
+- Publicado en GitHub: repositorio `Jaortizmartin/una-noche-en-burbuja` (público) y web en GitHub Pages (`https://jaortizmartin.github.io/una-noche-en-burbuja/`, rama `main`, carpeta raíz). Juan Antonio sube los cambios desde la web de GitHub. El archivo único va como adjunto de cada release (`vX.Y.Z`, igual que `VERSION`), y el README enlaza a `releases/latest/download/una-noche-en-burbuja.html`.
+- «Acerca de» (`data-about`) explica autoría, licencia, privacidad (incluido que GitHub Pages registra la IP de quien visita la web) y cómo compartirlo. El informe tiene «Imprimir o guardar en PDF» (`data-print`) y estilos `@media print`.
 
 ## Normas del proyecto
 
