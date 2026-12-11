@@ -54,13 +54,13 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 @media(max-width:600px){.bar-top .hide-s{display:none}}
 </style>
 <header class="bar-top" id="topbar">
-  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="bb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#9BE7F5"/><stop offset=".75" stop-color="#0FA3C2"/><stop offset="1" stop-color="#E8307A"/></radialGradient><radialGradient id="bbf" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE3B8"/><stop offset=".45" stop-color="#F7A531"/><stop offset="1" stop-color="#E2365B"/></radialGradient><radialGradient id="bbc" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#F2FFC2"/><stop offset=".45" stop-color="#B8E62E"/><stop offset="1" stop-color="#7C5CF0"/></radialGradient></defs><circle cx="20" cy="20" r="17" fill="url(#bb)"/><ellipse cx="14" cy="13" rx="5" ry="3" fill="#fff" opacity=".85" transform="rotate(-30 14 13)"/></svg>burbuja</div>
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="bb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#9BE7F5"/><stop offset=".75" stop-color="#0FA3C2"/><stop offset="1" stop-color="#E8307A"/></radialGradient><radialGradient id="bbf" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE3B8"/><stop offset=".45" stop-color="#F7A531"/><stop offset="1" stop-color="#E2365B"/></radialGradient><radialGradient id="bbc" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#F2FFC2"/><stop offset=".45" stop-color="#B8E62E"/><stop offset="1" stop-color="#7C5CF0"/></radialGradient></defs><circle cx="20" cy="20" r="17" fill="url(#bb)"/><ellipse cx="14" cy="13" rx="5" ry="3" fill="#fff" opacity=".85" transform="rotate(-30 14 13)"/></svg><span class="bt">burbuja</span></div>
   <span class="chip-mode hide-s" id="modeChip">Simulación educativa · todo es inventado</span>
   <span class="grow"></span>
   <button class="btn ghost hide-s" id="btnFull" type="button" hidden>Pantalla completa</button>
   <button class="btn ghost vbtn-top" id="btnView" type="button" aria-expanded="false" aria-controls="viewmenu" aria-haspopup="true">Vista</button>
-  <button class="btn ghost" id="btnGuide" type="button">Guía docente</button>
-  <button class="btn ghost hide-s" id="btnRestart" type="button" hidden>Reiniciar</button>
+  <button class="btn ghost" id="btnGuide" type="button">Guía<span class="lg"> docente</span></button>
+  <button class="btn ghost" id="btnRestart" type="button" hidden>Reiniciar</button>
   <div class="vmenu" id="viewmenu" role="group" aria-label="Opciones de vista" hidden></div>
 </header>
 
@@ -1187,6 +1187,57 @@ body.dragging.rows,body.dragging.rows *{cursor:row-resize!important}
 .modec.on{background:var(--panel);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 @media(max-width:720px){.modesel{grid-template-columns:1fr}}
 </style>
+<style>
+/* 5.4: móvil y pantallas táctiles */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
+@media (hover:none) and (pointer:coarse){.kbd{display:none}}
+.modal,.mcard{overscroll-behavior:contain}
+/* cabecera: los botones no se parten en dos líneas; en pantallas estrechas, más compacta */
+.bar-top>.btn{white-space:nowrap}
+@media(max-width:1000px){.bar-top .chip-mode{display:none}}
+@media(max-width:600px){
+  .bar-top{gap:8px;padding:8px 12px}
+  .bar-top>.btn{min-height:40px;padding:8px 12px;font-size:14px}
+  .brand{font-size:19px;gap:8px}
+  .brand svg{width:28px;height:28px}
+}
+@media(max-width:440px){.bar-top>.btn .lg{display:none}}
+@media(max-width:600px){.modal{padding:10px}}
+@media(max-width:400px){.brand .bt{display:none}}
+/* inicio: primero el texto y el botón de empezar; el móvil de muestra, después */
+@media(max-width:900px){.start-pic{order:0}}
+@media(max-width:600px){.start{padding:20px 16px 32px;gap:28px}.start .lead{font-size:17px;margin:12px 0 22px}.go.top .btn{flex:1 1 auto}}
+/* informe: el índice de secciones queda arriba también en el móvil, y cada sección se para debajo de él */
+html{scroll-padding-top:72px}
+@media(max-width:900px){.secnav{position:sticky;padding:8px 0 10px}}
+/* móvil: una sola columna. Lo único que se desliza es la página (y el feed dentro del móvil) */
+.stage.play.movil{grid-template-columns:minmax(0,1fr);gap:14px;padding:12px 12px 28px;max-width:640px;margin:0 auto}
+.stage.play.movil .pcol{height:auto;order:1}
+.stage.play.movil .phone{zoom:1;width:min(390px,100%);height:clamp(460px,calc(100vh - 150px),720px);height:clamp(460px,calc(100svh - 150px),720px)}
+.stage.play.movil .feed{overscroll-behavior-y:auto}
+.stage.play.movil .deck{order:2;height:auto;overflow:visible;container-type:normal}
+.stage.play.movil .xpcol{display:contents}
+.stage.play.movil .xa{order:4}
+.stage.play.movil .xe{order:6}
+.stage.play.movil .ptabs2{order:8}
+.stage.play.movil .xp{height:auto;max-height:none;overflow:visible}
+.stage.play.movil [data-zoomp]{display:none}
+.stage.play.movil .tbar li:not(.on){flex:0 0 auto}
+.stage.play.movil .tbar li:not(.on) span{display:none}
+/* modo guiado en el móvil: la explicación va justo antes de lo que explica y sus botones quedan fijos abajo */
+.stage.play.movil.t-p .deck{order:0}
+.stage.play.movil.t-a .deck{order:3}
+.stage.play.movil.t-e .deck{order:5}
+.stage.play.movil.tour{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.stage.play.movil.tour .deck .tnav{position:fixed;left:0;right:0;bottom:0;z-index:25;margin:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -12px 24px -16px rgba(0,0,0,.45);flex-wrap:nowrap;gap:8px}
+.stage.play.movil.tour .tnav .tback{flex:none;padding:10px 12px}
+.stage.play.movil.tour .tnav .tback span{display:none}
+.stage.play.movil.tour .tnav .tgo{flex:1 1 auto;min-height:48px;padding:10px 14px;font-size:16px;line-height:1.2}
+.stage.play.movil.tour .tnav .lnk{flex:none;margin-left:0}
+.stage.play.movil.tour .tnav .hint{display:none}
+.stage.play.movil .tnav .lnk .lg{display:none}
+.stage.play.movil .nar h2{font-size:24px}
+</style>
 <script>/* data.js */
 /* Burbuja v4 · contenido de la simulación. Todo es inventado: personas, cuentas, ciudad y cifras. */
 window.DATA = (() => {
@@ -1922,7 +1973,7 @@ const hs = t => String(t ?? "").replace(/\{handle\}/g, S ? S.handle : "");
 const pc = x => Math.round(x * 100) + " %";
 const presetSel = k => Object.fromEntries(D.PRESETS[k].on.map(id => [id, true]));
 const stepsOf = sel => BEATS.filter(x => !x.only && (!x.opt || sel[x.id]));
-const VERSION = "5.3.2";
+const VERSION = "5.4.0";
 
 /* ---------- apps: una misma empresa, tres apps ---------- */
 const APP_IDS = Object.keys(D.APPS);
@@ -2560,7 +2611,7 @@ function tourBarHTML(cur, steps) {
 /* Lo que el panel de decisiones cuenta durante la explicación */
 function narratorHTML() {
   const T = S.tour;
-  const nav = (prev, label) => `<div class="tnav">${prev ? `<button class="btn ghost tback" type="button" data-tprev>${I.back}<span>Atrás</span></button>` : ""}<button class="btn primary tgo" type="button" data-tnext>${esc(label)} →</button><span class="hint">o pulsa Intro</span><button class="lnk" type="button" data-tskip>${T.kind === "intro" ? "Saltar la presentación" : "Saltar la explicación"}</button></div>`;
+  const nav = (prev, label) => `<div class="tnav">${prev ? `<button class="btn ghost tback" type="button" data-tprev aria-label="Atrás">${I.back}<span>Atrás</span></button>` : ""}<button class="btn primary tgo" type="button" data-tnext>${esc(label)} →</button><span class="hint kbd">o pulsa Intro</span><button class="lnk" type="button" data-tskip>Saltar<span class="lg"> ${T.kind === "intro" ? "la presentación" : "la explicación"}</span></button></div>`;
   if (T.kind === "intro") {
     const steps = introSteps(), n = steps.length, i = Math.min(T.i, n - 1), st = steps[i], txt = acct() ? st.later || st.text : st.text;
     return `<div class="nar z-${st.zone}" aria-live="polite"><span class="nk">Cómo se juega · ${i + 1} de ${n}</span><h2>${esc(st.title)}</h2><p class="nl big">${esc(fillApp(txt))}</p><div class="ndots" aria-hidden="true">${steps.map((_, j) => `<i class="${j === i ? "on" : j < i ? "done" : ""}"></i>`).join("")}</div></div>${nav(i > 0, i === n - 1 ? "Empezar" : "Siguiente")}`;
@@ -2899,7 +2950,7 @@ function stepperHTML() {
 function deckHTML() {
   const b = beat(), we = "¿Qué hacéis?";
   const stepper = stepperHTML();
-  if (S.phase === "morning") return `<div class="when"><span class="clock">07:45</span> A la mañana siguiente</div><h2>Suena la alarma</h2><p class="ask">Antes de levantarte, miras el móvil. Esto es lo que ha dejado la noche en Burbuja.</p><div class="next-row"><button class="btn pink" type="button" data-next>Ver nuestro final</button><span class="hint">o pulsa Intro</span></div>${stepper}`;
+  if (S.phase === "morning") return `<div class="when"><span class="clock">07:45</span> A la mañana siguiente</div><h2>Suena la alarma</h2><p class="ask">Antes de levantarte, miras el móvil. Esto es lo que ha dejado la noche en Burbuja.</p><div class="next-row"><button class="btn pink" type="button" data-next>Ver nuestro final</button><span class="hint kbd">o pulsa Intro</span></div>${stepper}`;
   /* Modo guiado: durante la presentación o la explicación, el panel de decisiones la cuenta paso a paso */
   if (S.tour) return `${narratorHTML()}${stepper}`;
   const G = guided();
@@ -2918,13 +2969,13 @@ function deckHTML() {
   const ask = fbDone ? "" : S.acted ? "¿Hacéis algo más o seguís?" : `${we} Votad con las letras o tocad en el móvil.`;
   const head = `<div class="when"><span class="clock">${hhmm(clockNow())}</span> Momento ${Math.min(cur + 1, n)} de ${n}</div><h2>${esc(b.title)}</h2>`;
   /* Modo guiado, momento cerrado: solo la respuesta y «Continuar», sin las opciones ya bloqueadas */
-  if (G && fbDone) return `${head}${S.fb ? `<div class="fb" role="status">${esc(S.fb)}</div>` : ""}<div class="next-row"><button class="btn primary" type="button" data-next>Continuar la noche</button><span class="hint">o pulsa Intro</span></div>${replayBtn ? `<p class="replay">${replayBtn}</p>` : ""}${stepper}`;
+  if (G && fbDone) return `${head}${S.fb ? `<div class="fb" role="status">${esc(S.fb)}</div>` : ""}<div class="next-row"><button class="btn primary" type="button" data-next>Continuar la noche</button><span class="hint kbd">o pulsa Intro</span></div>${replayBtn ? `<p class="replay">${replayBtn}</p>` : ""}${stepper}`;
   const last = G && S.acted && S.lesson ? `<p class="lastd2">Última decisión: <b>${esc(S.lesson.did)}</b>${replayBtn ? ` · ${replayBtn}` : ""}</p>` : "";
   return `${G ? tourBarHTML("decide") : ""}${head}${G && !S.acted ? whileHTML() : ""}${b.intro ? `<p class="intro">${esc(b.intro)}</p>` : ""}${last}${ask ? `<p class="ask">${ask}</p>` : ""}
   <div class="opts${two}">${ops.map(o => o.skip
     ? `<button class="opt skip" type="button" data-skip ${fbDone ? "disabled" : ""}><span class="k">${o.L}</span><span>${I.down}${esc(o.t)}${S.acted ? " · continuar" : ""}</span></button>`
     : `<button class="opt ${S.done[o.a.k] ? "chosen" : ""}" type="button" data-act="${o.a.k}" ${fbDone || S.done[o.a.k] ? "disabled" : ""}><span class="k">${o.L}</span><span>${I[TYPEICON[o.a.type]] || ""}${esc(hs(o.a.t))}</span></button>`).join("")}</div>
-  ${S.fb && !G ? `<div class="fb" role="status">${esc(S.fb)}</div>${lookHint()}` : ""}${fbDone ? `<div class="next-row"><button class="btn primary" type="button" data-next>Continuar</button><span class="hint">o pulsa Intro</span></div>` : S.acted && !G ? `<p class="hint2">Podéis hacer algo más o seguir (Intro).</p>` : ""}${S.acted && b.caso && !G ? teaserHTML() : ""}${stepper}`;
+  ${S.fb && !G ? `<div class="fb" role="status">${esc(S.fb)}</div>${lookHint()}` : ""}${fbDone ? `<div class="next-row"><button class="btn primary" type="button" data-next>Continuar</button><span class="hint kbd">o pulsa Intro</span></div>` : S.acted && !G ? `<p class="hint2">Podéis hacer algo más o seguir (Intro).</p>` : ""}${S.acted && b.caso && !G ? teaserHTML() : ""}${stepper}`;
 }
 function caseOrder() { return Object.keys(D.CASES).sort((a, b) => (BEATS.find(x => x.id === D.CASES[a].beat)?.clock || 0) - (BEATS.find(x => x.id === D.CASES[b].beat)?.clock || 0)); }
 function caseCard(id, n) {
@@ -3092,7 +3143,12 @@ const VW0 = { guide: true, detail: false, focus: true, theme: "auto", fs: 1, arr
 const copyLayout = k => JSON.parse(JSON.stringify(LAYOUTS[k].v));
 let VW = Object.assign(JSON.parse(JSON.stringify(VW0)), copyLayout("equilibrado"));
 const arrNow = () => { const w = window.innerWidth; if (w < 1100) return "stack"; if (VW.arr !== "auto") return VW.arr; return w >= 1680 ? "fila" : "columna"; };
-const stageH = () => { const tb = $("#topbar"); return Math.round(clamp(window.innerHeight - (tb ? tb.offsetHeight : 64) - 28, 500, 940)); };
+/* Móvil: una sola columna (el móvil, las decisiones y los paneles, uno debajo de otro) */
+const oneCol = () => window.innerWidth <= 820;
+/* Alto de la ventana para el escenario. En el móvil, la barra del navegador aparece y desaparece al deslizar
+   y cambia el alto: solo se vuelve a medir cuando cambia el ancho (o al redimensionar la ventana en el ordenador) */
+let VH = window.innerHeight, VWID = window.innerWidth;
+const stageH = () => { const tb = $("#topbar"); return Math.round(clamp(VH - (tb ? tb.offsetHeight : 64) - 28, 500, 940)); };
 /* boost: en modo guiado, el panel que toca se ensancha un rato (sin cambiar VW) */
 function gridCols(arr, boost) {
   const W = boost && VW.w[boost] != null ? Object.assign({}, VW.w, { [boost]: VW.w[boost] * (boost === "x" ? 1.35 : 1.6) }) : VW.w;
@@ -3131,20 +3187,22 @@ function playHTML() {
   const tabs = !a || !e ? `<div class="ptabs2">${[["a", "El algoritmo"], ["e", "Tu expediente"]].filter(([k]) => !VW.show[k]).map(([k, t]) => `<button type="button" data-showp="${k}" title="Mostrar ${t.toLowerCase()}">${I.eye}<span>${t}</span></button>`).join("")}</div>` : "";
   const zp = VW.zoomp && VW.show[VW.zoomp] !== undefined ? `<div class="pzoom" role="dialog" aria-modal="true" aria-label="${VW.zoomp === "a" ? "El algoritmo" : "Tu expediente"} ampliado" data-unzoomb><aside class="xp big ${VW.zoomp === "a" ? "xa" : "xe"}${paneFocus(VW.zoomp)}"><div class="xin">${VW.zoomp === "a" ? algoPanel(true) : expPanel(true)}</div></aside></div>` : "";
   const style = `--pz:${VW.phone};--fs:${VW.fs};--sh:${stageH()}px${stack ? "" : `;grid-template-columns:${gridCols(arr, boost)}`}`;
-  const cls = tz ? ` tour t-${tz}` : dec ? " decide" : "";
+  const cls = (stack && oneCol() ? " movil" : "") + (tz ? ` tour t-${tz}` : dec ? " decide" : "");
   return `<section class="stage play ${stack ? "apil" : arr}${cls}" style="${style}"><div class="pcol${zc("p")}" data-col="p"${za("p")}>${phoneHTML()}</div>${stack ? "" : sepHTML("p:d", "Tamaño del móvil")}<div class="deck${tz ? " zlit" : ""}" data-col="d" data-beat="${esc(deckId())}" data-tstep="${esc(G ? tourKey() : "")}"><div class="din">${deckHTML()}</div></div>${panels}${tabs}</section>${zp}`;
 }
 function viewMenuHTML() {
   const seg = (k, list) => `<div class="vseg">${list.map(([v, t]) => `<button type="button" data-vw="${k}" data-v="${v}" aria-pressed="${String(VW[k]) === v}">${t}</button>`).join("")}</div>`;
   const step = (k, val, minus, plus) => `<span class="vstep"><button type="button" data-vw="${k}" data-v="-1" aria-label="${minus}">−</button><output>${Math.round(val * 100)} %</output><button type="button" data-vw="${k}" data-v="1" aria-label="${plus}">+</button></span>`;
+  /* En pantallas estrechas todo va apilado: los diseños, la disposición y el tamaño del móvil no se aplican */
+  const stack = arrNow() === "stack", one = stack && oneCol();
   return `<div class="vrow"><b class="vt">Vista</b><button class="pbtn" type="button" data-vclose aria-label="Cerrar el menú Vista">${I.x}</button></div>
-  <div><h4>Diseños rápidos</h4><div class="vgrid">${Object.entries(LAYOUTS).map(([k, L]) => `<button type="button" class="vbtn" data-vw="layout" data-v="${k}" aria-pressed="${VW.preset === k}">${esc(L.label)}<small>${esc(L.d)}</small></button>`).join("")}</div><p class="vnote">También podéis arrastrar las líneas que separan las cajas.</p></div>
-  <div><h4>Algoritmo y expediente</h4>${seg("arr", [["auto", "Auto"], ["fila", "En fila"], ["columna", "Uno sobre otro"]])}<div class="vgrid" style="margin-top:6px">${[["a", "El algoritmo"], ["e", "Tu expediente"]].map(([k, t]) => `<button type="button" class="vbtn chk" data-vw="show" data-v="${k}" aria-pressed="${VW.show[k]}"><span class="vbox">${VW.show[k] ? I.check : ""}</span>${t}</button>`).join("")}</div></div>
+  ${one ? `<p class="vnote">En pantallas estrechas va todo en una columna: el móvil, las decisiones y los paneles.</p>` : `<div><h4>Diseños rápidos</h4><div class="vgrid">${Object.entries(LAYOUTS).map(([k, L]) => `<button type="button" class="vbtn" data-vw="layout" data-v="${k}" aria-pressed="${VW.preset === k}">${esc(L.label)}<small>${esc(L.d)}</small></button>`).join("")}</div>${stack ? "" : `<p class="vnote">También podéis arrastrar las líneas que separan las cajas.</p>`}</div>`}
+  <div><h4>Algoritmo y expediente</h4>${stack ? "" : seg("arr", [["auto", "Auto"], ["fila", "En fila"], ["columna", "Uno sobre otro"]])}<div class="vgrid"${stack ? "" : ` style="margin-top:6px"`}>${[["a", "El algoritmo"], ["e", "Tu expediente"]].map(([k, t]) => `<button type="button" class="vbtn chk" data-vw="show" data-v="${k}" aria-pressed="${VW.show[k]}"><span class="vbox">${VW.show[k] ? I.check : ""}</span>${t}</button>`).join("")}</div></div>
   <div class="vrow"><span><b>Modo guiado</b><small>Tras cada decisión, paso a paso: qué pasa, qué aprende el algoritmo y qué apunta el expediente</small></span><button type="button" class="vsw" role="switch" aria-checked="${VW.guide}" data-vw="guide" aria-label="Modo guiado"></button></div>
   <div class="vrow"><span><b>Foco en los cambios</b><small>Resalta lo que cambia con cada decisión y atenúa el resto</small></span><button type="button" class="vsw" role="switch" aria-checked="${VW.focus}" data-vw="focus" aria-label="Foco en los cambios"></button></div>
   <div class="vrow"><span><b>Ver todos los detalles</b><small>Si está apagado, los paneles enseñan lo esencial y lo que cambia</small></span><button type="button" class="vsw" role="switch" aria-checked="${VW.detail}" data-vw="detail" aria-label="Ver todos los detalles"></button></div>
   <div class="vrow"><b>Texto de decisiones y paneles</b>${step("fs", VW.fs, "Texto más pequeño", "Texto más grande")}</div>
-  <div class="vrow"><b>Tamaño del móvil</b>${step("phone", VW.phone, "Móvil más pequeño", "Móvil más grande")}</div>
+  ${one ? "" : `<div class="vrow"><b>Tamaño del móvil</b>${step("phone", VW.phone, "Móvil más pequeño", "Móvil más grande")}</div>`}
   <div><h4>Tema</h4>${seg("theme", [["auto", "Auto"], ["light", "Claro"], ["dark", "Oscuro"]])}<p class="vnote">Para proyectar suele verse mejor el tema claro.</p></div>
   <div class="vrow vfoot"><small>No se guarda: se mantiene mientras esta página esté abierta.</small><button class="btn ghost" type="button" data-vw="reset">Restablecer</button></div>`;
 }
@@ -3200,34 +3258,66 @@ function countUp(el, still) {
   const tick = t => { const k = Math.min(1, (t - t0) / T); el.textContent = f(a + (b - a) * (1 - Math.pow(1 - k, 3))); if (k < 1 && el.isConnected) requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
 }
-function scrollPanelTo(xp, el, smooth) {
+/* Desplaza la página (no un panel) hasta un elemento */
+function pageTo(el, still, off = 10) {
+  if (!el) return;
+  const top = el.getBoundingClientRect().top + window.scrollY - off;
+  window.scrollTo({ top: Math.max(0, Math.round(top)), behavior: still || reduceMotion() ? "auto" : "smooth" });
+}
+const scrollsY = el => el.scrollHeight > el.clientHeight + 2 && /auto|scroll/.test(getComputedStyle(el).overflowY);
+/* Baja un panel hasta una sección. En el móvil los paneles no tienen desplazamiento propio:
+   entonces, si se pide (page), se desplaza la página */
+function scrollPanelTo(xp, el, smooth, page) {
   if (!xp || !el) return;
+  if (!scrollsY(xp)) { if (page) pageTo(el, !smooth, 16); return; }
   const sum = xp.querySelector(".sum:not(.quiet)"), off = (sum && el !== sum ? sum.getBoundingClientRect().height : 0) + 8;
   const top = xp.scrollTop + el.getBoundingClientRect().top - xp.getBoundingClientRect().top - off;
   xp.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduceMotion() ? "smooth" : "auto" });
 }
+/* Móvil (una columna): la página solo se mueve cuando cambia lo que hay que mirar, nunca al tocar algo
+   dentro del mismo paso. En el modo guiado, cada paso lleva a su explicación (que va justo antes de lo que explica);
+   al empezar un momento nuevo, al móvil; y al acabar la explicación, a las opciones */
+let MKEY = "";
+function mobileScroll(still) {
+  const T = S.tour, G = guided(), key = deckId() + "|" + (G && T ? T.kind + T.i : S.phase), prev = MKEY;
+  if (key === prev) return false;
+  MKEY = key;
+  /* Los intereses se marcan en el propio móvil: entonces se vuelve al móvil */
+  const newBeat = prev.split("|")[0] !== deckId() || (S.phase === "onb-int" && !T);
+  const el = G && T ? $(".stage .deck") : newBeat ? $(".stage .pcol") : G ? $(".stage .deck") : null;
+  if (!el) return false;
+  pageTo(el, still);
+  return true;
+}
 function afterRender() {
-  if (!S || S.screen !== "play") return;
+  if (!S || S.screen !== "play") { MKEY = ""; return; }
+  const still = reduceMotion(), one = !!$(".stage.play.movil");
+  const moved = one ? mobileScroll(still) : (MKEY = "", false);
   const T = S.tour, tf = !!(T && T.fresh);
   if (!S.chgFresh && !tf) return;
   S.chgFresh = false; if (T) T.fresh = false;
-  const still = reduceMotion(), bars = [...document.querySelectorAll("#app [data-to]")];
+  const bars = [...document.querySelectorAll("#app [data-to]")];
   if (bars.length) { if (still) bars.forEach(b => b.style.width = b.dataset.to + "%"); else requestAnimationFrame(() => requestAnimationFrame(() => bars.forEach(b => { b.style.width = b.dataset.to + "%"; }))); }
   document.querySelectorAll("#app [data-ct]").forEach(el => countUp(el, still));
   const deck = $(".stage .deck");
   if (guided() && T) {
-    /* Modo guiado: el panel del paso baja hasta su primer cambio; en pantallas estrechas, la página baja hasta la zona iluminada */
+    if (one) return;
+    /* Modo guiado: el panel del paso baja hasta su primer cambio */
     const z = tourZone(), xp = z === "a" || z === "e" ? $(`.stage .x${z}`) : null;
     if (xp && VW.focus) { const hot = xp.querySelector(".xs.hot"); if (hot) scrollPanelTo(xp, hot, true); }
     if (deck) deck.scrollTop = 0;
-    /* Pantallas estrechas (paneles debajo): la explicación queda a la vista; su botón «👉 Miradlo…» baja hasta el panel */
-    if ($(".stage.play.apil") && deck) deck.scrollIntoView({ block: "nearest", behavior: still ? "auto" : "smooth" });
+    /* Tableta (móvil y decisiones arriba, paneles debajo): la explicación queda a la vista; su botón «👉 Miradlo…» baja hasta el panel.
+       Solo se mueve la página si la explicación no se ve, para que no dé saltos en cada paso */
+    if ($(".stage.play.apil") && deck) { const r = deck.getBoundingClientRect(); if (r.top < 0 || r.top > window.innerHeight * 0.5) pageTo(deck, still); }
     return;
   }
   if (VW.focus) document.querySelectorAll(".stage .xp").forEach(xp => { const hot = xp.querySelector(".xs.hot"); if (hot) scrollPanelTo(xp, hot, true); });
   if (guided()) return;
   const fb = deck && deck.querySelector(".fb");
-  if (fb) { const r = fb.getBoundingClientRect(), rd = deck.getBoundingClientRect(); if (r.bottom > rd.bottom - 8) deck.scrollTo({ top: deck.scrollTop + r.bottom - rd.bottom + 90, behavior: still ? "auto" : "smooth" }); }
+  if (!fb || moved) return;
+  /* Modo libre: la respuesta queda a la vista. Con los paneles apilados se desplaza la página, y solo si no se ve */
+  if ($(".stage.play.apil")) { const r = fb.getBoundingClientRect(); if (r.top < 0 || r.bottom > window.innerHeight - 16) window.scrollBy({ top: Math.round(r.top - window.innerHeight * 0.3), behavior: still ? "auto" : "smooth" }); }
+  else { const r = fb.getBoundingClientRect(), rd = deck.getBoundingClientRect(); if (r.bottom > rd.bottom - 8) deck.scrollTo({ top: deck.scrollTop + r.bottom - rd.bottom + 90, behavior: still ? "auto" : "smooth" }); }
 }
 function deckId() { return S.phase.startsWith("onb") ? "registro" : S.phase === "morning" ? "morning" : (beat()?.id || ""); }
 
@@ -3244,7 +3334,7 @@ function pauseHTML(id) {
   const quiz = P.quiz ? `<h3 class="qh">${esc(P.quiz.q)}</h3><div class="quiz">${P.quiz.opts.map((o, i) => `<button type="button" data-quiz="${i}" class="${S.quiz === i ? "sel" : ""}">${esc(o.t)}</button>`).join("")}</div>${S.quiz != null ? `<p class="qfb">${esc(P.quiz.opts[S.quiz].fb)}</p>` : ""}` : "";
   const notes = P.notes ? `<details class="tn"><summary>Notas para el docente</summary><ul>${P.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul></details>` : "";
   const body = `<span class="tag">Pausa para pensar</span><h2>${esc(P.title)}</h2><p class="ml">${esc(lead)}</p>${extra}<ol class="qs">${P.qs.map(q => `<li>${esc(q)}</li>`).join("")}</ol>${quiz}${notes}`;
-  return `<div class="mcard" role="dialog" aria-modal="true" aria-label="${esc(P.title)}">${P.show === "marta" ? `<div class="mgrid"><div>${body}</div>${martaLock()}</div>` : body}<div class="mfoot"><span class="hint">Debatid antes de seguir. Intro para continuar.</span><button class="btn pink" type="button" data-pclose>Seguir en Burbuja</button></div></div>`;
+  return `<div class="mcard" role="dialog" aria-modal="true" aria-label="${esc(P.title)}">${P.show === "marta" ? `<div class="mgrid"><div>${body}</div>${martaLock()}</div>` : body}<div class="mfoot"><span class="hint">Debatid antes de seguir.<span class="kbd"> Intro para continuar.</span></span><button class="btn pink" type="button" data-pclose>Seguir en Burbuja</button></div></div>`;
 }
 function aboutHTML() {
   return `<div class="mcard about" role="dialog" aria-modal="true" aria-label="Acerca de Una noche en Burbuja"><span class="tag">Acerca de · versión ${VERSION}</span><h2>Una noche en Burbuja</h2>
@@ -3563,7 +3653,7 @@ document.addEventListener("click", ev => {
   if ("unzoom" in d) { const k = VW.zoomp; VW.zoomp = null; render(); const b = $(`[data-zoomp="${k}"]`); if (b) b.focus(); return; }
   if (d.hidep) { VW.show[d.hidep] = false; VW.preset = null; return render(); }
   if (d.showp) { VW.show[d.showp] = true; return render(); }
-  if (d.goto) { const xp = t.closest(".xp"), el = xp && xp.querySelector(`[data-xs="${d.goto}"]`); if (el) { scrollPanelTo(xp, el, true); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); } return; }
+  if (d.goto) { const xp = t.closest(".xp"), el = xp && xp.querySelector(`[data-xs="${d.goto}"]`); if (el) { scrollPanelTo(xp, el, true, true); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); } return; }
   if (t.id === "btnGuide" || "guide" in d) { st.modal = { kind: "guide" }; return render(); }
   if ("gclose" in d) { st.modal = null; return render(); }
   if ("about" in d) { st.modal = { kind: "about" }; return render(); }
@@ -3596,8 +3686,11 @@ document.addEventListener("click", ev => {
   if ("tpanel" in d) {
     const xp = $(`.stage .x${tourZone()}`), el = xp && (xp.querySelector(".xs.hot") || xp.querySelector(".xs"));
     if (!xp) return;
-    if ($(".stage.play.apil")) xp.scrollIntoView({ block: "start", behavior: reduceMotion() ? "auto" : "smooth" });
-    if (el) { scrollPanelTo(xp, el, true); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
+    /* Móvil: la página baja hasta lo resaltado. Tableta: hasta el panel, que baja por dentro */
+    const one = !!$(".stage.play.movil");
+    if (one && !el) pageTo(xp);
+    else if (!one && $(".stage.play.apil")) xp.scrollIntoView({ block: "start", behavior: reduceMotion() ? "auto" : "smooth" });
+    if (el) { scrollPanelTo(xp, el, true, one); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
     return;
   }
   if (S.tour && (d.act || d.type || "skip" in d)) return;
@@ -3622,7 +3715,7 @@ document.addEventListener("click", ev => {
   if (d.view) { S.view = d.view; return render(); }
   if (d.tab) { if (d.tab === "siguiendo" && S.tab !== "siguiendo" && !S.f.siguiendo) { S.f.siguiendo = true; S.crit += 0.5; S.algo.unshift("· Cambiaste a «Siguiendo»: Burbuja te devolverá a «Para ti»"); addData("Cambió al feed «Siguiendo» → intenta escapar del algoritmo", null, "deducido"); } S.tab = d.tab; return render(); }
 });
-document.addEventListener("fullscreenchange", () => render());
+document.addEventListener("fullscreenchange", () => { VH = window.innerHeight; VWID = window.innerWidth; render(); });
 /* Aviso del navegador si se cierra la pestaña a mitad de partida (no se guarda nada) */
 window.addEventListener("beforeunload", ev => { if (S && S.screen === "play" && S.log.length > 2 && location.hash !== "#pruebas") { ev.preventDefault(); ev.returnValue = ""; } });
 document.addEventListener("pointerdown", ev => {
@@ -3637,8 +3730,21 @@ document.addEventListener("pointermove", ev => { if (DRAG) sepMove(DRAG, ev.clie
 const endDrag = () => { if (!DRAG) return; DRAG.sep.classList.remove("drag"); document.body.classList.remove("dragging", "rows"); DRAG = null; };
 document.addEventListener("pointerup", endDrag);
 document.addEventListener("pointercancel", endDrag);
+/* Al cambiar el ancho (girar el móvil, redimensionar la ventana) se vuelve a pintar. Si solo cambia el alto,
+   en pantallas táctiles es la barra del navegador al deslizar y no se toca nada, para que la página no dé saltos;
+   en el ordenador se ajusta el alto del escenario sin volver a pintar */
 let resizeT = 0;
-window.addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTimeout(() => { if (S && S.screen === "play" && !DRAG) render(); }, 140); });
+const coarse = () => { try { return matchMedia("(pointer:coarse)").matches; } catch (e) { return false; } };
+window.addEventListener("resize", () => {
+  clearTimeout(resizeT);
+  resizeT = setTimeout(() => {
+    const w = window.innerWidth, h = window.innerHeight;
+    if (w !== VWID) { VWID = w; VH = h; if (S && S.screen === "play" && !DRAG) render(); return; }
+    if (h === VH || coarse()) return;
+    VH = h;
+    const st = $(".stage.play"); if (st) st.style.setProperty("--sh", stageH() + "px");
+  }, 140);
+});
 document.addEventListener("keydown", ev => {
   if (ev.target.closest && ev.target.closest("input,textarea")) return;
   const st = S || S0, k = ev.key;
