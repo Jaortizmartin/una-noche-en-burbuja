@@ -48,13 +48,13 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 @media(max-width:600px){.bar-top .hide-s{display:none}}
 </style>
 <header class="bar-top" id="topbar">
-  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="bb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#9BE7F5"/><stop offset=".75" stop-color="#0FA3C2"/><stop offset="1" stop-color="#E8307A"/></radialGradient><radialGradient id="bbf" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE3B8"/><stop offset=".45" stop-color="#F7A531"/><stop offset="1" stop-color="#E2365B"/></radialGradient><radialGradient id="bbc" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#F2FFC2"/><stop offset=".45" stop-color="#B8E62E"/><stop offset="1" stop-color="#7C5CF0"/></radialGradient></defs><circle cx="20" cy="20" r="17" fill="url(#bb)"/><ellipse cx="14" cy="13" rx="5" ry="3" fill="#fff" opacity=".85" transform="rotate(-30 14 13)"/></svg>burbuja</div>
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="bb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#9BE7F5"/><stop offset=".75" stop-color="#0FA3C2"/><stop offset="1" stop-color="#E8307A"/></radialGradient><radialGradient id="bbf" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE3B8"/><stop offset=".45" stop-color="#F7A531"/><stop offset="1" stop-color="#E2365B"/></radialGradient><radialGradient id="bbc" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#F2FFC2"/><stop offset=".45" stop-color="#B8E62E"/><stop offset="1" stop-color="#7C5CF0"/></radialGradient></defs><circle cx="20" cy="20" r="17" fill="url(#bb)"/><ellipse cx="14" cy="13" rx="5" ry="3" fill="#fff" opacity=".85" transform="rotate(-30 14 13)"/></svg><span class="bt">burbuja</span></div>
   <span class="chip-mode hide-s" id="modeChip">Simulación educativa · todo es inventado</span>
   <span class="grow"></span>
   <button class="btn ghost hide-s" id="btnFull" type="button" hidden>Pantalla completa</button>
   <button class="btn ghost vbtn-top" id="btnView" type="button" aria-expanded="false" aria-controls="viewmenu" aria-haspopup="true">Vista</button>
-  <button class="btn ghost" id="btnGuide" type="button">Guía docente</button>
-  <button class="btn ghost hide-s" id="btnRestart" type="button" hidden>Reiniciar</button>
+  <button class="btn ghost" id="btnGuide" type="button">Guía<span class="lg"> docente</span></button>
+  <button class="btn ghost" id="btnRestart" type="button" hidden>Reiniciar</button>
   <div class="vmenu" id="viewmenu" role="group" aria-label="Opciones de vista" hidden></div>
 </header>
 
@@ -1180,6 +1180,57 @@ body.dragging.rows,body.dragging.rows *{cursor:row-resize!important}
 .modec small{color:var(--soft);font-size:13px;line-height:1.35}
 .modec.on{background:var(--panel);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 @media(max-width:720px){.modesel{grid-template-columns:1fr}}
+</style>
+<style>
+/* 5.4: móvil y pantallas táctiles */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
+@media (hover:none) and (pointer:coarse){.kbd{display:none}}
+.modal,.mcard{overscroll-behavior:contain}
+/* cabecera: los botones no se parten en dos líneas; en pantallas estrechas, más compacta */
+.bar-top>.btn{white-space:nowrap}
+@media(max-width:1000px){.bar-top .chip-mode{display:none}}
+@media(max-width:600px){
+  .bar-top{gap:8px;padding:8px 12px}
+  .bar-top>.btn{min-height:40px;padding:8px 12px;font-size:14px}
+  .brand{font-size:19px;gap:8px}
+  .brand svg{width:28px;height:28px}
+}
+@media(max-width:440px){.bar-top>.btn .lg{display:none}}
+@media(max-width:600px){.modal{padding:10px}}
+@media(max-width:400px){.brand .bt{display:none}}
+/* inicio: primero el texto y el botón de empezar; el móvil de muestra, después */
+@media(max-width:900px){.start-pic{order:0}}
+@media(max-width:600px){.start{padding:20px 16px 32px;gap:28px}.start .lead{font-size:17px;margin:12px 0 22px}.go.top .btn{flex:1 1 auto}}
+/* informe: el índice de secciones queda arriba también en el móvil, y cada sección se para debajo de él */
+html{scroll-padding-top:72px}
+@media(max-width:900px){.secnav{position:sticky;padding:8px 0 10px}}
+/* móvil: una sola columna. Lo único que se desliza es la página (y el feed dentro del móvil) */
+.stage.play.movil{grid-template-columns:minmax(0,1fr);gap:14px;padding:12px 12px 28px;max-width:640px;margin:0 auto}
+.stage.play.movil .pcol{height:auto;order:1}
+.stage.play.movil .phone{zoom:1;width:min(390px,100%);height:clamp(460px,calc(100vh - 150px),720px);height:clamp(460px,calc(100svh - 150px),720px)}
+.stage.play.movil .feed{overscroll-behavior-y:auto}
+.stage.play.movil .deck{order:2;height:auto;overflow:visible;container-type:normal}
+.stage.play.movil .xpcol{display:contents}
+.stage.play.movil .xa{order:4}
+.stage.play.movil .xe{order:6}
+.stage.play.movil .ptabs2{order:8}
+.stage.play.movil .xp{height:auto;max-height:none;overflow:visible}
+.stage.play.movil [data-zoomp]{display:none}
+.stage.play.movil .tbar li:not(.on){flex:0 0 auto}
+.stage.play.movil .tbar li:not(.on) span{display:none}
+/* modo guiado en el móvil: la explicación va justo antes de lo que explica y sus botones quedan fijos abajo */
+.stage.play.movil.t-p .deck{order:0}
+.stage.play.movil.t-a .deck{order:3}
+.stage.play.movil.t-e .deck{order:5}
+.stage.play.movil.tour{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.stage.play.movil.tour .deck .tnav{position:fixed;left:0;right:0;bottom:0;z-index:25;margin:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -12px 24px -16px rgba(0,0,0,.45);flex-wrap:nowrap;gap:8px}
+.stage.play.movil.tour .tnav .tback{flex:none;padding:10px 12px}
+.stage.play.movil.tour .tnav .tback span{display:none}
+.stage.play.movil.tour .tnav .tgo{flex:1 1 auto;min-height:48px;padding:10px 14px;font-size:16px;line-height:1.2}
+.stage.play.movil.tour .tnav .lnk{flex:none;margin-left:0}
+.stage.play.movil.tour .tnav .hint{display:none}
+.stage.play.movil .tnav .lnk .lg{display:none}
+.stage.play.movil .nar h2{font-size:24px}
 </style>
 <script src="data.js"></script>
 <script src="app.js"></script>

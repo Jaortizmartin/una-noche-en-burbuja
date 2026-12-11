@@ -190,7 +190,8 @@
       await c('.deck [data-onb="A"]'); await c(".deck [data-rand]"); await c(".deck [data-onbnext]"); await c('.deck [data-onb="A"]'); await closeModals();
       const act = $(".deck [data-act]"); if (act) { act.click(); await tick(); }
       const hot = $$(".xs.hot").length, sum = $$(".sum").length;
-      await c("#btnView"); await c('[data-vw="layout"][data-v="expediente"]'); await c('[data-vw="fs"][data-v="1"]'); await c("[data-vclose]");
+      /* En el móvil (una columna) el menú no ofrece diseños: no se aplican */
+      await c("#btnView"); if ($('[data-vw="layout"]')) await c('[data-vw="layout"][data-v="expediente"]'); await c('[data-vw="fs"][data-v="1"]'); await c("[data-vclose]");
       const apil = !!$(".stage.apil"), sep = $('[data-sep="p:d"]');
       let sepOk = false;
       if (apil) sepOk = !$("[data-sep]");
